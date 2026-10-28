@@ -94,7 +94,7 @@ Class DI_CashPickup : DI_Pickup abstract
 	
 	override void tick()
 	{
-		super.tick();
+		//super.tick();
 		
 		if (!PickupDelayed()) {bWALLSPRITE = false;}
 		else {bWALLSPRITE = true;}
@@ -119,6 +119,8 @@ Class DI_CashPickup : DI_Pickup abstract
 				}
 			}
 		}
+		
+		super.tick();
 	}
 	
 	override bool TryPickup (in out Actor toucher)
