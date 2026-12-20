@@ -1,0 +1,8 @@
+//zscript_DI/items/passives/tensionpoints.zsc
+
+//+15% Weapon Speed while using a "fresh" weapon (aka is ready to get a fresh kill).
+
+Class DI_TensionPoints : DIPassiveInventory
+{
+	
+}
