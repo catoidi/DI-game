@@ -426,7 +426,7 @@ Class DIShop : DIShop_Base
 		{
 			lastmod -= 3;
 			GiveInventory(shopmodpool[i], 1);
-			console.printf("adding %s to shop", shopmodpool[i]);
+			//console.printf("adding %s to shop", shopmodpool[i]);
 		}
 	}
 	
