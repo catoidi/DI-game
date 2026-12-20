@@ -1,12 +1,21 @@
 Class DI_NGU_Monster : Inventory
 {
 	DI_Monster mon;
+	DIHandler handler;
+	Array<DI_PlayerBase> diplayers;
 	
 	int wavenum;
 
 	override void AttachToOwner(Actor other)
 	{
 		Super.AttachToOwner(other);
+		
+		handler = DIHandler(EventHandler.Find("DIHandler"));
+		if (handler)
+		{
+			diplayers.copy(handler.diplayers);
+		}
+		else {ThrowAbortException("no brain");}
 		
 		mon = DI_Monster(other);
 		
@@ -15,9 +24,18 @@ Class DI_NGU_Monster : Inventory
 		if (maxlvl_random == 0) {maxlvl = 10.0;}
 		else if (maxlvl_random <= 10) {maxlvl = 4.5;}
 		float lvlmult = frandom[dienemy](0.5, maxlvl);
+		int wealth = 0;
+		foreach(plr : diplayers) //not working. diplayers is being populated after this function is called. will need to do somethign else to get diplayers...
+		{
+			//console.printf("getting wealth");
+			wealth += plr.moneyspent + (plr.score * 1.5); //spending power takes priority over past purchases
+		}
+		if (wealth < 0) {wealth = 0;}
+		lvlmult *= 0.5 + (0.0004 * wealth);
+		//console.printf("wealth: %d", wealth);
 		wavenum = CallACS("DICheckWave") * lvlmult;
 		string lvlcolor = "\cij";
-		switch(wavenum / 2)
+		switch(wavenum)
 		{
 			case 0: lvlcolor = "\cj"; break;
 			case 1: lvlcolor = "\cn"; break;
